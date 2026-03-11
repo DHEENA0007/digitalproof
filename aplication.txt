@@ -1,0 +1,518 @@
+Digital Proof-of-Presence System for Events & Internships
+
+Tech Stack: Backend – Python Django | Frontend – Flutter | Database – SQL (PostgreSQL / MySQL)
+
+1. System Overview
+
+The Digital Proof-of-Presence System is a secure attendance verification and certificate generation platform designed for colleges, training institutions, and companies.
+
+Unlike traditional registration-based systems, this platform verifies actual physical presence using:
+
+Time-based check-in validation
+
+Geo-location rules
+
+One-time dynamic event codes
+
+Device/session validation
+
+Automated certificate generation
+
+The objective is to eliminate:
+
+Proxy attendance
+
+Fake participation certificates
+
+Manual verification errors
+
+Unauthorized certificate claims
+
+2. System Architecture
+Backend – Python Django
+
+Django REST Framework (API layer)
+
+JWT Authentication
+
+Geo-location validation logic
+
+Time-window validation engine
+
+Certificate generation module (PDF)
+
+Admin controls & role-based access
+
+Audit logs & fraud detection logic
+
+Frontend – Flutter
+
+Custom-designed UI (light theme)
+
+Modern layout (not card-based)
+
+Fluid animations & structured sections
+
+Secure session handling
+
+Location permission integration
+
+QR / Event code input interface
+
+Database – SQL (Recommended: PostgreSQL)
+
+Core tables:
+
+Users
+
+Organizer Profiles
+
+Registrant Profiles
+
+Events
+
+Registrations
+
+Attendance Logs
+
+Certificate Records
+
+Audit Logs
+
+3. System Portals
+
+There are two independent portals:
+
+Organizer Portal (Web + Optional Mobile)
+
+Registrant Portal (Mobile-first Flutter app)
+
+4. Organizer Portal – Detailed Features
+4.1 Organizer Registration & Approval
+
+Organization name
+
+College/company verification details
+
+Official email validation
+
+Admin approval workflow
+
+4.2 Event / Internship Creation Module
+
+Organizers can create:
+
+Workshops
+
+Seminars
+
+Multi-day events
+
+Internship programs
+
+Each event includes:
+
+Title
+
+Description
+
+Start & End date
+
+Check-in time windows
+
+Location radius rule (Geo-fencing)
+
+Maximum participant count
+
+Certificate template selection
+
+Verification mode (Code / QR / Both)
+
+4.3 Dynamic One-Time Event Code System
+
+Instead of static codes:
+
+System generates time-based rolling codes
+
+Valid only within defined time window
+
+Auto-expire after X minutes
+
+Code rotates to prevent sharing
+
+Example:
+Code valid from 10:00 AM – 10:15 AM only.
+
+4.4 Time Window Validation Engine
+
+Organizer sets:
+
+Exact check-in window (e.g., 10:00–10:20 AM)
+
+Grace time
+
+Late attendance policy
+
+Backend logic:
+
+If user attempts outside window → denied
+
+Timestamp logged with server-side verification
+
+4.5 Geo-Fencing System
+
+Organizer sets:
+
+Event latitude & longitude
+
+Radius limit (e.g., 100 meters)
+
+During check-in:
+
+Flutter app captures real-time location
+
+Backend validates distance
+
+If outside radius → rejected
+
+4.6 Attendance Monitoring Dashboard
+
+Live dashboard includes:
+
+Total registered
+
+Checked-in count
+
+Late entries
+
+Rejected attempts
+
+Fraud attempts log
+
+Custom UI Layout:
+
+Horizontal data bands (not cards)
+
+Sectioned statistics rows
+
+Timeline-style attendance activity feed
+
+Minimalistic graphs in light theme
+
+4.7 Internship Mode (Long-Term Attendance)
+
+For internships:
+
+Daily check-in required
+
+Minimum attendance threshold (e.g., 80%)
+
+Completion validation rule
+
+Supervisor approval option
+
+4.8 Auto Certificate Generator
+
+When criteria met:
+
+Attendance verified
+
+Duration completed
+
+No fraud flags
+
+System auto-generates:
+
+Secure PDF certificate
+
+Unique certificate ID
+
+QR verification code
+
+Digital signature
+
+Certificate stored securely in SQL reference + file storage.
+
+4.9 Certificate Verification Page
+
+Public verification:
+
+Enter certificate ID
+OR
+
+Scan QR
+
+System displays:
+
+Name
+
+Event
+
+Date
+
+Organizer
+
+Status (Valid / Revoked)
+
+4.10 Fraud & Proxy Detection System
+
+Backend tracks:
+
+Multiple device attempts
+
+Multiple IP attempts
+
+Location spoofing patterns
+
+Rapid repeated submissions
+
+Flagging system:
+
+Suspicious users listed
+
+Manual review option
+
+5. Registrant Portal – Detailed Features
+5.1 User Registration
+
+Name
+
+Email
+
+Phone
+
+Institution
+
+Profile photo (optional)
+
+Email verification
+
+JWT-based login.
+
+5.2 Event Enrollment
+
+User can:
+
+Browse events
+
+Apply/register
+
+Track upcoming events
+
+View internship programs
+
+5.3 Secure Check-in Interface
+
+Instead of typical card UI:
+
+Custom layout includes:
+
+Top horizontal progress indicator
+
+Center input field for event code
+
+Location validation status bar
+
+Animated verification status indicator
+
+Process:
+
+Enter code OR scan QR
+
+App checks location
+
+Sends timestamp to backend
+
+Receives verification result
+
+Confirmation animation
+
+5.4 Real-Time Validation Feedback
+
+System displays:
+
+Inside geo-zone ✓
+
+Outside radius ✗
+
+Code expired ✗
+
+Time window closed ✗
+
+Successful check-in ✓
+
+5.5 Attendance History
+
+Structured timeline layout:
+
+Vertical date line
+
+Event markers
+
+Status indicators
+
+Certificate availability icon
+
+Not card-based — more structured document-style view.
+
+5.6 Internship Tracking
+
+User dashboard shows:
+
+Days completed
+
+Required days
+
+Attendance percentage
+
+Remaining check-ins
+
+Completion eligibility indicator
+
+5.7 Certificate Download Section
+
+Users can:
+
+Download PDF
+
+Share certificate link
+
+Verify certificate authenticity
+
+6. Custom UI Design (Light Theme – Non Card Based)
+
+You requested a non-traditional UI. Here’s the structure:
+
+Design Philosophy
+
+Light neutral background (#F5F7FA)
+
+Accent color: soft blue or emerald
+
+Thin separators instead of cards
+
+Section-based content layout
+
+Typography-focused design
+
+Layout Style
+
+Instead of:
+[Card]
+Title
+Content
+
+Use:
+Event Title
+Date | Location | Status
+Attendance timeline
+
+Flat UI sections with subtle shadow lines.
+
+Typography
+
+Headings: Semi-bold, modern sans-serif
+
+Body: Clean, readable font
+
+Large whitespace spacing
+
+Clear visual hierarchy
+
+7. Security Architecture
+
+JWT authentication
+
+HTTPS only
+
+Server-side time validation
+
+Encrypted location data
+
+Role-based access (Organizer / User)
+
+Audit logs for every action
+
+Certificate hash verification
+
+8. Database Structure (SQL Model Overview)
+
+Users Table
+
+id
+
+name
+
+email
+
+password
+
+role
+
+Events Table
+
+id
+
+organizer_id
+
+title
+
+start_date
+
+end_date
+
+latitude
+
+longitude
+
+radius
+
+checkin_start
+
+checkin_end
+
+Registrations Table
+
+user_id
+
+event_id
+
+status
+
+Attendance Table
+
+user_id
+
+event_id
+
+timestamp
+
+latitude
+
+longitude
+
+validation_status
+
+Certificates Table
+
+certificate_id
+
+user_id
+
+event_id
+
+issue_date
+
+verification_hash
+
+Audit Table
+
+user_id
+
+action
+
+timestamp
+
+ip_address
+
+Tech Stack: Backend – Python Django | Frontend – Flutter | Database – SQL
